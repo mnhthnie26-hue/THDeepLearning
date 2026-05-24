@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab ANN - Flask Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; background: #f6f7fb; color: #222; }
+        h1 { margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+        .card { background: white; border-radius: 14px; padding: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .ok { color: #107c10; font-weight: bold; }
+        .missing { color: #b00020; font-weight: bold; }
+        input, select, button { padding: 9px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { background: #2563eb; color: white; border: 0; border-radius: 8px; cursor: pointer; }
+        label { font-size: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Lab ANN - Flask Demo</h1>
+    <p>Trạng thái model:</p>
+    <ul>
+        {% for name, ok in status.items() %}
+            <li>{{ name }}: <span class="{{ 'ok' if ok else 'missing' }}">{{ 'Đã có' if ok else 'Chưa có' }}</span></li>
+        {% endfor %}
+    </ul>
+
+    <div class="grid">
+        <div class="card">
+            <h2>CIFAR10</h2>
+            <form action="/predict_cifar" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Dự đoán CIFAR10</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>MNIST</h2>
+            <form action="/predict_mnist" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Dự đoán chữ số</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Cat/Dog</h2>
+            <form action="/predict_catdog" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Dự đoán Cat/Dog</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Adult Income</h2>
+            <form action="/predict_adult" method="post">
+                <label>age</label><input name="age" value="39">
+                <label>workclass</label><input name="workclass" value="State-gov">
+                <label>fnlwgt</label><input name="fnlwgt" value="77516">
+                <label>education</label><input name="education" value="Bachelors">
+                <label>education_num</label><input name="education_num" value="13">
+                <label>marital_status</label><input name="marital_status" value="Never-married">
+                <label>occupation</label><input name="occupation" value="Adm-clerical">
+                <label>relationship</label><input name="relationship" value="Not-in-family">
+                <label>race</label><input name="race" value="White">
+                <label>sex</label><input name="sex" value="Male">
+                <label>capital_gain</label><input name="capital_gain" value="2174">
+                <label>capital_loss</label><input name="capital_loss" value="0">
+                <label>hours_per_week</label><input name="hours_per_week" value="40">
+                <label>native_country</label><input name="native_country" value="United-States">
+                <button type="submit">Dự đoán thu nhập</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Car Evaluation</h2>
+            <form action="/predict_car" method="post">
+                <label>buying</label><input name="buying" value="vhigh">
+                <label>maint</label><input name="maint" value="vhigh">
+                <label>doors</label><input name="doors" value="2">
+                <label>persons</label><input name="persons" value="2">
+                <label>lug_boot</label><input name="lug_boot" value="small">
+                <label>safety</label><input name="safety" value="low">
+                <button type="submit">Dự đoán chất lượng xe</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
